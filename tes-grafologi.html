@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comprehensive Course — Sertifikasi Grafologi CHA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,380;0,9..144,560;1,9..144,460;1,9..144,560&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink-950:#12141c;
+    --ink-850:#191c27;
+    --ink-line:#2a2e40;
+    --paper:#f3ecd9;
+    --paper-dim:#e8dfc6;
+    --paper-line:#cabe98;
+    --red-ink:#c6392c;
+    --red-ink-soft:#e2604f;
+    --brass:#c7a24b;
+    --text-hi:#f4efe2;
+    --text-mid:#aeb3c4;
+    --text-low:#767c92;
+    --ink-on-paper:#221f1a;
+    --ink-on-paper-mid:#5b5545;
+    --radius-lg:22px;
+    --radius-md:14px;
+    --maxw:1180px;
+  }
+
+  *{box-sizing:border-box;}
+  html{-webkit-font-smoothing:antialiased;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 1px 1px, rgba(243,236,217,0.05) 1px, transparent 0) 0 0/26px 26px,
+      var(--ink-950);
+    color:var(--text-hi);
+    font-family:"IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    line-height:1.5;
+  }
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ---------- top mark ---------- */
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding-top:34px;
+  }
+  .mark{
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+    font-family:"IBM Plex Mono", monospace;
+    letter-spacing:.02em;
+  }
+  .mark__dot{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--red-ink);
+    display:inline-block;
+    transform:translateY(-1px);
+  }
+  .mark__text{font-size:13px;color:var(--text-mid);}
+  .mark__text b{color:var(--text-hi);font-weight:500;}
+
+  .topbar__cta{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:12.5px;
+    color:var(--text-mid);
+    text-decoration:none;
+    border:1px solid var(--ink-line);
+    padding:8px 14px;
+    border-radius:999px;
+    letter-spacing:.02em;
+    transition:border-color .2s ease, color .2s ease;
+  }
+  .topbar__cta:hover{border-color:var(--brass);color:var(--text-hi);}
+
+  /* ---------- hero grid ---------- */
+  .hero{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:64px;
+    align-items:center;
+    padding:64px 0 40px;
+  }
+
+  .eyebrow{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-family:"IBM Plex Mono", monospace;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--brass);
+    margin-bottom:26px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px;height:1px;
+    background:var(--brass);
+    display:inline-block;
+  }
+
+  h1{
+    font-family:"Fraunces", serif;
+    font-optical-sizing:auto;
+    font-weight:380;
+    font-size:clamp(2.4rem, 4.1vw, 3.55rem);
+    line-height:1.06;
+    letter-spacing:-0.01em;
+    margin:0 0 22px;
+    color:var(--text-hi);
+  }
+  h1 em{
+    font-style:italic;
+    font-weight:460;
+    color:var(--paper);
+    position:relative;
+  }
+  h1 em::after{
+    content:"";
+    position:absolute;
+    left:-2%;
+    right:-2%;
+    bottom:.06em;
+    height:.32em;
+    background:rgba(198,57,44,0.32);
+    z-index:-1;
+    border-radius:2px;
+  }
+
+  .subhead{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-family:"IBM Plex Mono", monospace;
+    font-size:13px;
+    letter-spacing:.03em;
+    color:var(--text-hi);
+    background:rgba(198,57,44,0.14);
+    border:1px solid rgba(198,57,44,0.4);
+    padding:8px 14px 8px 10px;
+    border-radius:999px;
+    margin-bottom:26px;
+  }
+  .subhead__pip{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--red-ink-soft);
+    flex:none;
+  }
+
+  .lede{
+    font-size:16.5px;
+    color:var(--text-mid);
+    max-width:46ch;
+    margin:0 0 36px;
+  }
+  .lede b{color:var(--text-hi);font-weight:500;}
+
+  .cta-row{
+    display:flex;
+    align-items:center;
+    gap:26px;
+    flex-wrap:wrap;
+    margin-bottom:56px;
+  }
+
+  .btn-primary{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--red-ink);
+    color:var(--text-hi);
+    font-family:"IBM Plex Sans", sans-serif;
+    font-weight:500;
+    font-size:15.5px;
+    text-decoration:none;
+    padding:15px 24px;
+    border-radius:10px;
+    box-shadow:0 1px 0 rgba(0,0,0,0.25), 0 14px 30px -14px rgba(198,57,44,0.55);
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+  .btn-primary:hover{
+    background:var(--red-ink-soft);
+    transform:translateY(-1px);
+    box-shadow:0 1px 0 rgba(0,0,0,0.25), 0 18px 34px -14px rgba(198,57,44,0.65);
+  }
+  .btn-primary svg{width:16px;height:16px;transition:transform .18s ease;}
+  .btn-primary:hover svg{transform:translateX(3px);}
+
+  .btn-secondary{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:13px;
+    letter-spacing:.02em;
+    color:var(--text-mid);
+    text-decoration:none;
+    border-bottom:1px solid var(--ink-line);
+    padding-bottom:2px;
+    transition:color .18s ease, border-color .18s ease;
+  }
+  .btn-secondary:hover{color:var(--text-hi);border-color:var(--brass);}
+
+  /* ---------- feature strip ---------- */
+  .features{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    border-top:1px solid var(--ink-line);
+    padding-top:26px;
+  }
+  .feature{
+    padding-right:22px;
+    display:flex;
+    gap:12px;
+  }
+  .feature + .feature{
+    border-left:1px solid var(--ink-line);
+    padding-left:22px;
+  }
+  .feature__icon{
+    flex:none;
+    width:30px;height:30px;
+    color:var(--brass);
+  }
+  .feature__icon svg{width:100%;height:100%;}
+  .feature__title{
+    font-size:13.5px;
+    font-weight:500;
+    color:var(--text-hi);
+    margin:0 0 4px;
+  }
+  .feature__desc{
+    font-size:12.5px;
+    color:var(--text-low);
+    line-height:1.45;
+    margin:0;
+  }
+
+  /* ---------- signature panel ---------- */
+  .panel{
+    position:relative;
+    background:
+      radial-gradient(1000px 260px at 20% -10%, rgba(198,57,44,0.05), transparent 60%),
+      var(--paper);
+    border-radius:var(--radius-lg);
+    padding:34px 30px 26px;
+    box-shadow:0 40px 80px -32px rgba(0,0,0,0.55);
+    overflow:hidden;
+  }
+  .panel::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:linear-gradient(var(--paper-line) 1px, transparent 1px);
+    background-size:100% 28px;
+    opacity:.35;
+    mask-image:linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+  }
+  .panel__top{
+    position:relative;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    font-family:"IBM Plex Mono", monospace;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ink-on-paper-mid);
+    margin-bottom:6px;
+  }
+  .panel__badge{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:rgba(34,31,26,0.06);
+    border:1px solid var(--paper-line);
+    padding:5px 9px;
+    border-radius:999px;
+    color:var(--ink-on-paper);
+  }
+  .panel__badge svg{width:12px;height:12px;color:var(--red-ink);}
+
+  .stage{
+    position:relative;
+    width:100%;
+    aspect-ratio:4 / 3.1;
+  }
+  .stage svg{width:100%;height:100%;display:block;overflow:visible;}
+
+  .stroke-path{
+    fill:none;
+    stroke:var(--ink-on-paper);
+    stroke-width:3.4;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+  }
+  .flourish-path{
+    fill:none;
+    stroke:var(--red-ink);
+    stroke-width:2;
+    stroke-linecap:round;
+    opacity:.85;
+  }
+  .baseline{
+    stroke:var(--ink-on-paper-mid);
+    stroke-width:1;
+    stroke-dasharray:2 5;
+    opacity:.55;
+  }
+  .measure{
+    stroke:var(--red-ink);
+    fill:none;
+    stroke-width:1.2;
+  }
+  .measure-dot{ fill:var(--red-ink); }
+  .measure-label{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:11.5px;
+    fill:var(--ink-on-paper);
+  }
+  .measure-label.accent{ fill:var(--red-ink); font-weight:500; }
+  .measure-group{
+    opacity:0;
+    transform:translateY(4px);
+  }
+
+  .panel__foot{
+    position:relative;
+    margin-top:14px;
+    padding-top:14px;
+    border-top:1px solid var(--paper-line);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+  }
+  .panel__caption{
+    font-family:"Fraunces", serif;
+    font-style:italic;
+    font-weight:460;
+    font-size:14.5px;
+    color:var(--ink-on-paper);
+    margin:0;
+    max-width:30ch;
+  }
+  .panel__scale{
+    flex:none;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-family:"IBM Plex Mono", monospace;
+    font-size:11px;
+    color:var(--ink-on-paper-mid);
+  }
+  .panel__scale i{
+    font-style:normal;
+    width:36px;height:5px;border-radius:3px;
+    background:linear-gradient(90deg, var(--brass), var(--red-ink));
+    display:inline-block;
+  }
+
+  /* ---------- animation ---------- */
+  .stroke-path{
+    stroke-dasharray:900;
+    stroke-dashoffset:900;
+    animation:draw 2s cubic-bezier(.65,.05,.36,1) .35s forwards;
+  }
+  .flourish-path{
+    stroke-dasharray:420;
+    stroke-dashoffset:420;
+    animation:draw 1.3s cubic-bezier(.65,.05,.36,1) 1.9s forwards;
+  }
+  .baseline{
+    opacity:0;
+    animation:fadeIn .6s ease 1.6s forwards;
+  }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  @keyframes fadeIn{ to{ opacity:.55; } }
+  .measure-group{
+    animation:riseIn .6s ease forwards;
+  }
+  .measure-group.g1{ animation-delay:2.35s; }
+  .measure-group.g2{ animation-delay:2.55s; }
+  .measure-group.g3{ animation-delay:2.75s; }
+  @keyframes riseIn{ to{ opacity:1; transform:translateY(0); } }
+
+  @media (prefers-reduced-motion: reduce){
+    .stroke-path, .flourish-path, .baseline, .measure-group{
+      animation:none !important;
+      stroke-dashoffset:0 !important;
+      opacity:1 !important;
+      transform:none !important;
+    }
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 960px){
+    .hero{grid-template-columns:1fr; gap:44px; padding-top:44px;}
+    .panel{order:-1;}
+    .features{grid-template-columns:1fr; row-gap:18px;}
+    .feature + .feature{border-left:none;padding-left:0;border-top:1px solid var(--ink-line);padding-top:18px;}
+  }
+  @media (max-width: 520px){
+    .wrap{padding:0 18px;}
+    .cta-row{gap:16px;}
+    .panel{padding:24px 18px 20px;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="wrap">
+    <div class="topbar">
+      <div class="mark">
+        <span class="mark__dot"></span>
+        <span class="mark__text"><b>Grafologi</b> Indonesia</span>
+      </div>
+      <a class="topbar__cta" href="#daftar">Login Siswa</a>
+    </div>
+
+    <section class="hero">
+      <!-- LEFT: copy -->
+      <div class="hero__copy">
+        <div class="eyebrow">Comprehensive Course</div>
+
+        <h1>Jadilah profesional yang mampu <em>melihat</em> lebih dalam.</h1>
+
+        <span class="subhead">
+          <span class="subhead__pip"></span>
+          Raih Sertifikasi Grafologi CHA
+        </span>
+
+        <p class="lede">
+          Pelajari grafologi secara profesional untuk memahami manusia lebih mendalam,
+          dan perkuat profesi Anda dengan sertifikasi internasional
+          <b>Certified Handwriting Analyst (CHA)</b>.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn-primary" href="#daftar">
+            Daftar Sertifikasi
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn-secondary" href="#kurikulum">Lihat isi kurikulum</a>
+        </div>
+
+        <div class="features">
+          <div class="feature">
+            <div class="feature__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l8 4.2-8 4.2-8-4.2L12 3z"/>
+                <path d="M4 11.8L12 16l8-4.2"/>
+                <path d="M4 16.4L12 20.6l8-4.2"/>
+              </svg>
+            </div>
+            <div>
+              <p class="feature__title">100+ Traits</p>
+              <p class="feature__desc">Lebih dari 100 indikator kepribadian yang dipakai grafolog profesional untuk membaca tulisan tangan.</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="5"/>
+                <path d="M8.5 12.5L7 21l5-2.5L17 21l-1.5-8.5"/>
+              </svg>
+            </div>
+            <div>
+              <p class="feature__title">Sertifikasi Resmi CHA</p>
+              <p class="feature__desc">Gelar Certified Handwriting Analyst yang diakui secara internasional.</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/>
+                <circle cx="12" cy="12" r="2.6"/>
+              </svg>
+            </div>
+            <div>
+              <p class="feature__title">Keunggulan Profesional</p>
+              <p class="feature__desc">Kemampuan membaca karakter yang jarang dimiliki orang lain — dan memperkuat posisi karier Anda.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: signature / measurement panel -->
+      <div class="hero__visual">
+        <div class="panel">
+          <div class="panel__top">
+            <span>Sampel Tulisan · Terukur</span>
+            <span class="panel__badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              Terverifikasi CHA
+            </span>
+          </div>
+
+          <div class="stage">
+            <svg viewBox="0 0 420 240" preserveAspectRatio="xMidYMid meet">
+              <!-- baseline -->
+              <line class="baseline" x1="20" y1="150" x2="400" y2="150"></line>
+
+              <!-- handwriting stroke -->
+              <path class="stroke-path" d="M28,148 C46,84 76,80 92,132 C106,176 132,178 144,116 C154,64 184,60 200,110 C214,154 244,158 262,104 C278,54 308,58 322,108 C334,148 360,150 378,100"></path>
+
+              <!-- flourish underline -->
+              <path class="flourish-path" d="M30,178 C130,214 290,214 392,164"></path>
+
+              <!-- protractor arc -->
+              <g class="measure-group g1">
+                <path class="measure" d="M92,132 A46,46 0 0 1 132,90"></path>
+                <circle class="measure-dot" cx="92" cy="132" r="3"></circle>
+                <circle class="measure-dot" cx="132" cy="90" r="3"></circle>
+                <line class="measure" x1="92" y1="132" x2="92" y2="150" stroke-dasharray="2 4"></line>
+                <text class="measure-label accent" x="102" y="104">58°</text>
+                <text class="measure-label" x="98" y="120" font-size="9.5">upslant</text>
+              </g>
+
+              <!-- second measurement point -->
+              <g class="measure-group g2">
+                <line class="measure" x1="200" y1="110" x2="200" y2="70" stroke-dasharray="2 4"></line>
+                <circle class="measure-dot" cx="200" cy="110" r="3"></circle>
+                <text class="measure-label" x="207" y="76" font-size="10">zona tengah</text>
+              </g>
+
+              <!-- intensity tag -->
+              <g class="measure-group g3">
+                <line class="measure" x1="322" y1="108" x2="322" y2="60" stroke-dasharray="2 4"></line>
+                <circle class="measure-dot" cx="322" cy="108" r="3"></circle>
+                <rect x="300" y="32" width="90" height="24" rx="12" fill="none" class="measure"></rect>
+                <text class="measure-label accent" x="311" y="48" font-size="10.5">intensitas 7/9</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="panel__foot">
+            <p class="panel__caption">Setiap guratan punya sudut — setiap sudut punya arti.</p>
+            <div class="panel__scale">
+              <span>rendah</span><i></i><span>tinggi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</body>
+</html>
